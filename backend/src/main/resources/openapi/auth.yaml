@@ -16,7 +16,12 @@ paths:
               $ref: '#/components/schemas/LoginRequest'
       responses:
         '200':
-          description: Sessão iniciada
+          description: Sessão iniciada. O refresh opaco vem no campo refreshToken e no header Set-Cookie (refresh_token).
+          headers:
+            Set-Cookie:
+              description: refresh_token=...; HttpOnly; Path=/api/v1/auth
+              schema:
+                type: string
           content:
             application/json:
               schema:
@@ -48,7 +53,12 @@ paths:
         - $ref: '#/components/parameters/RefreshCookie'
       responses:
         '200':
-          description: Access token renovado
+          description: Access token renovado. O novo refresh opaco vem no campo refreshToken e no Set-Cookie.
+          headers:
+            Set-Cookie:
+              description: refresh_token=...; HttpOnly; Path=/api/v1/auth
+              schema:
+                type: string
           content:
             application/json:
               schema:

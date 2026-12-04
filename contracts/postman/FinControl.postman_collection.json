@@ -169,7 +169,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "const b = pm.response.json(); const p = JSON.parse(atob(b.accessToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); pm.test('200', () => { pm.response.to.have.status(200); pm.expect(p.iss).to.eql('fincontrol'); pm.expect(p.role).to.eql('MASTER'); pm.expect(p.clienteId).to.be.undefined; pm.expect(p.jti).to.match(/^[0-9a-f-]{36}$/i); pm.expect(p.nbf).to.eql(p.iat); pm.expect(p.exp - p.iat).to.eql(900); pm.expect(Object.keys(p).sort()).to.eql(['exp','iat','iss','jti','nbf','role','sub']); pm.expect(Object.keys(b).sort()).to.eql(['accessToken','expiresIn','tokenType']); pm.environment.set('accessMaster', b.accessToken); pm.environment.set('subMaster', p.sub); });"
+                  "const b = pm.response.json(); const p = JSON.parse(atob(b.accessToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); pm.test('200', () => { pm.response.to.have.status(200); pm.expect(p.iss).to.eql('fincontrol'); pm.expect(p.role).to.eql('MASTER'); pm.expect(p.clienteId).to.be.undefined; pm.expect(p.jti).to.match(/^[0-9a-f-]{36}$/i); pm.expect(p.nbf).to.eql(p.iat); pm.expect(p.exp - p.iat).to.eql(900); pm.expect(Object.keys(p).sort()).to.eql(['exp','iat','iss','jti','nbf','role','sub']); pm.expect(Object.keys(b).sort()).to.eql(['accessToken','expiresIn','refreshToken','tokenType']); pm.environment.set('accessMaster', b.accessToken); pm.environment.set('refreshMaster', b.refreshToken); pm.environment.set('subMaster', p.sub); });"
                 ]
               }
             }
